@@ -2,7 +2,7 @@
 
 This dataset tracks historical deal observations for FundedNext Futures from PropFirmDiscount.com.
 
-Standing exclusive discount code: PFDC (20%)
+Standing exclusive discount code: PFDC (10%)
 Works any time on all FundedNext Futures challenges and accounts.
 
 Prop firm page: https://propfirmdiscount.com/prop-firm/fundednext-futures/
