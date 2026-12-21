@@ -10,7 +10,7 @@ As of December 2026, the verified FundedNext Futures discount code is PFDC — 1
 - Discount: 10% off (headline discount of the code; individual challenge plans on the firm page may list different percentages)
 - Valid: Standing code — no published expiry date
 - Last deal published: 2026-10-22
-- Trustpilot: [4.5/5 (86705 reviews)](https://www.trustpilot.com/review/fundednext.com)
+- Trustpilot: [4.5/5 (87001 reviews)](https://www.trustpilot.com/review/fundednext.com)
 - GitHub repository: [FundedNext Futures Discount Code & Deals History Repository](https://github.com/propfirmdiscounts/fundednext-futures-deals)
 - Activate: [Activate FundedNext Futures Discount Code](https://propfirmdiscount.com/go/fundednextfutures)
 - Firm page: [FundedNext Futures Page on PropFirmDiscount](https://propfirmdiscount.com/prop-firm/fundednext-futures/)
