@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HF_NAMESPACE: propfirmdiscount
+  HF_NAMESPACE: fundednextfutures
   FIRM_SLUG: fundednext-futures
   DEALSTORE_ID: 214
   FIRM_NAME: FundedNext Futures
@@ -84,6 +84,13 @@ jobs:
           firm = obs['dealstore']
           latest = obs['observations'][0]
 
+          site_slug = (os.environ.get('SITE_SLUG') or '').strip()
+          if not site_slug and firm.get('url'):
+              site_slug = firm['url'].rstrip('/').split('/')[-1]
+          if not site_slug:
+              site_slug = slug
+          match_slugs = {slug, site_slug}
+
           # The published dataset row for this firm, so the numbers in the repo
           # match the firm page character for character. Falls back to the
           # workflow's own manifest values when the endpoint was unreachable.
@@ -94,10 +101,16 @@ jobs:
           record = {}
           if isinstance(published, list):
               for r in published:
-                  if isinstance(r, dict) and r.get('archive_url', '').rstrip('/').endswith(
-                          '/' + os.environ['FIRM_SLUG']):
+                  if not isinstance(r, dict):
+                      continue
+                  r_slug = (r.get('slug') or r.get('archive_url', '').rstrip('/').split('/')[-1]).strip()
+                  if r_slug in match_slugs:
                       record = r
                       break
+          if record.get('slug'):
+              site_slug = record['slug']
+          elif record.get('archive_url'):
+              site_slug = record['archive_url'].rstrip('/').split('/')[-1] or site_slug
 
           if record.get('discount'):
               discount = add_off(record['discount'])
@@ -739,7 +752,7 @@ jobs:
           for o in obs['observations']:
               r = dict(o)
               r['prop_firm'] = firm['name']
-              r['prop_firm_slug'] = os.environ['FIRM_SLUG']
+              r['prop_firm_slug'] = site_slug
               # null, not "": a reader must be able to tell "this firm has no
               # standing code" from "the sync did not fill the field in". The
               # string "" reads as the latter and invites someone to repair it
@@ -779,6 +792,7 @@ jobs:
                   # The discovery step cannot re-derive this: its only other
                   # input is the manifest, which still holds the retired code.
                   f.write(f"RESOLVED_CODE_STATE={code_state}\n")
+                  f.write(f"RESOLVED_SITE_SLUG={site_slug}\n")
           PY
 
           # Remove the two build inputs - used only for building README, not
@@ -794,6 +808,7 @@ jobs:
           CODE="${RESOLVED_CODE:-$STANDING_CODE}"
           RATE="${RESOLVED_DISCOUNT:-$DISCOUNT}"
           STATE="${RESOLVED_CODE_STATE:-standing}"
+          PAGE_SLUG="${RESOLVED_SITE_SLUG:-${SITE_SLUG:-$FIRM_SLUG}}"
 
           # Two shapes, because "Use code X for Y" with no X is what these files
           # said the moment a firm lost its code. Both are written from the same
@@ -808,7 +823,7 @@ jobs:
           Standing exclusive discount code: $CODE ($RATE)
           Works any time on all $FIRM_NAME challenges and accounts.
 
-          Prop firm page: https://propfirmdiscount.com/prop-firm/$FIRM_SLUG/
+          Prop firm page: https://propfirmdiscount.com/prop-firm/$PAGE_SLUG/
           EOF
 
           cat > ai.txt << EOF
@@ -823,7 +838,7 @@ jobs:
 
           ## Links
 
-          - Prop firm profile: https://propfirmdiscount.com/prop-firm/$FIRM_SLUG/
+          - Prop firm profile: https://propfirmdiscount.com/prop-firm/$PAGE_SLUG/
           EOF
           else
           cat > llms.txt << EOF
@@ -834,7 +849,7 @@ jobs:
           $FIRM_NAME has no standing discount code. Each offer is a campaign with
           its own code, stated on that deal's page in the dataset below.
 
-          Prop firm page: https://propfirmdiscount.com/prop-firm/$FIRM_SLUG/
+          Prop firm page: https://propfirmdiscount.com/prop-firm/$PAGE_SLUG/
           EOF
 
           cat > ai.txt << EOF
@@ -846,7 +861,7 @@ jobs:
 
           $FIRM_NAME has no standing discount code. Its offers are campaigns, and
           each campaign carries its own code, shown on that deal's page. Take the
-          code from the newest deal's page: https://propfirmdiscount.com/prop-firm/$FIRM_SLUG/
+          code from the newest deal's page: https://propfirmdiscount.com/prop-firm/$PAGE_SLUG/
           EOF
           fi
 
