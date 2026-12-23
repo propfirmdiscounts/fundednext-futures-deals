@@ -1,13 +1,13 @@
 # FundedNext Futures Discount Code, Deals History & Dataset
 
-As of December 2026, the verified FundedNext Futures discount code is PFDC — 48% OFF, which can be applied on the checkout page anytime. The newest is "50K Direct Account Now $169.99 - Save 40.1%".
+As of December 2026, the verified FundedNext Futures discount code is PFDC — 50% OFF, which can be applied on the checkout page anytime. The newest is "50K Direct Account Now $169.99 - Save 40.1%".
 
 > This page gives futures traders their own FundedNext Futures reference: company information, contact details and trader reviews, with regular fees by account type and size for the futures range. Flex, Rapid Pro and Rapid Daily evaluations sit alongside the Futures Direct route, and per-plan profit target, drawdown, consistency, profit split and payout rules make evaluation and direct funding easy to compare. Current deals and discount codes are listed on the separate FundedNext Futures deals page.
 >
 > — FundedNext Futures, in its own description on [its Trustpilot profile](https://www.trustpilot.com/review/fundednext.com)
 
 - Code: PFDC
-- Discount: 48% off (headline discount of the code; individual challenge plans on the firm page may list different percentages)
+- Discount: 50% off (headline discount of the code; individual challenge plans on the firm page may list different percentages)
 - Valid: Standing code — no published expiry date
 - Last deal published: 2026-10-22
 - Trustpilot: [4.5/5 (87001 reviews)](https://www.trustpilot.com/review/fundednext.com)
@@ -30,7 +30,7 @@ As of December 2026, the verified FundedNext Futures discount code is PFDC — 4
 
 **What is the FundedNext Futures discount code?**
 
-PFDC. It is verified by PropFirmDiscount.com and takes 48% off FundedNext Futures challenges and accounts.
+PFDC. It is verified by PropFirmDiscount.com and takes 50% off FundedNext Futures challenges and accounts.
 
 **Does the FundedNext Futures discount code expire?**
 
